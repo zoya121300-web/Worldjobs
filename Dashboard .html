@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>worldJobs Dashboard</title>
+<style>
+:root{--navy:#0a1233;--royal:#2f5bff;--violet:#7c4dff;--ink:#0f1737;--mute:#5b6488;--line:#e3e6f4;--tint:#f5f6fd;--bad:#c62848;--ok:#0f8a5f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--tint);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+h1,h2,h3{font-family:"Trebuchet MS","Segoe UI",sans-serif;margin:0;letter-spacing:-.02em}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #7b97ff;outline-offset:2px}
+.hide{display:none!important}
+.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:600;min-height:42px;background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.p{background:linear-gradient(135deg,var(--royal),var(--violet));color:#fff;border:0}
+.btn.g{background:#e8f7f0;color:var(--ok);border-color:#bfe8d6}.btn.r{background:#fdecef;color:var(--bad);border-color:#f5c2cc}
+.btn.s{min-height:34px;padding:5px 11px;font-size:14px}
+.center{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(700px 400px at 90% 0,rgba(124,77,255,.35),transparent 60%),var(--navy)}
+.card{background:#fff;border-radius:20px;padding:26px;width:100%;max-width:440px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.card h2{font-size:24px;margin-bottom:6px}.lead{color:var(--mute);margin:0 0 16px;font-size:15px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}
+input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--royal);box-shadow:0 0 0 3px rgba(47,91,255,.15)}
+textarea{min-height:110px;resize:vertical}
+.msg{font-size:14px;margin-top:10px;min-height:20px}.msg.e{color:var(--bad)}.msg.o{color:var(--ok)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--tint);border-radius:10px;padding:4px;margin-bottom:8px}
+.tabs button{border:0;background:none;padding:9px;border-radius:8px;font-weight:600;color:var(--mute)}.tabs .on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.1)}
+.warn{background:#fff6e5;border:1px solid #f1d9a0;color:#6b4a00;padding:12px 14px;border-radius:12px;font-size:14px}
+/* app */
+.app{display:flex;min-height:100vh}
+.side{width:240px;background:var(--navy);color:#c9d0ee;padding:18px 12px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;flex-shrink:0}
+.logo{color:#fff;font-weight:700;font-size:20px;padding:6px 10px 18px}
+.side button.nav{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;padding:12px;border-radius:10px;margin-bottom:2px}
+.side button.nav:hover{background:rgba(255,255,255,.08)}.side button.nav.on{background:linear-gradient(135deg,rgba(47,91,255,.55),rgba(124,77,255,.55));color:#fff}
+.side .who{margin-top:auto;font-size:13px;padding:10px;border-top:1px solid rgba(255,255,255,.12);word-break:break-all}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;padding:14px 20px;background:#fff;border-bottom:1px solid var(--line)}
+.top h2{font-size:22px;flex:1}.burger{display:none;border:0;background:none;font-size:24px;padding:4px 8px}
+.content{padding:20px;flex:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:20px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}.stat b{display:block;font-size:30px;font-family:"Trebuchet MS",sans-serif}.stat span{color:var(--mute);font-size:14px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.tw{background:#fff;border:1px solid var(--line);border-radius:14px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px}th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}th{background:var(--tint);font-weight:600;color:var(--mute)}tr:last-child td{border-bottom:0}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--tint);border:1px solid var(--line)}
+.APPROVED,.ACTIVE{background:#e8f7f0;color:var(--ok)}.PENDING{background:#fff6e5;color:#8a5a00}.REJECTED,.REMOVED,.CLOSED{background:#fdecef;color:var(--bad)}
+.empty{background:#fff;border:1.5px dashed #c9cfeb;border-radius:14px;padding:28px;text-align:center;color:var(--mute)}
+.foot{padding:14px 20px;font-size:13px;color:var(--mute);text-align:center;border-top:1px solid var(--line);background:#fff}
+.modal{position:fixed;inset:0;background:rgba(10,18,51,.6);display:flex;align-items:flex-start;justify-content:center;padding:20px;overflow:auto;z-index:50}
+.modal .card{max-width:560px;margin:auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 18px;border-radius:12px;z-index:99;max-width:92vw}
+@media(max-width:820px){
+ .side{position:fixed;left:0;top:0;z-index:40;transform:translateX(-100%);transition:transform .2s}.side.open{transform:none}
+ .burger{display:block}.grid2{grid-template-columns:1fr}.content{padding:14px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="cfg" class="center hide"><div class="card"><h2>Setup needed</h2><p class="lead">Firebase isn’t configured yet.</p>
+<div class="warn">Open this file, find <b>firebaseConfig</b> near the bottom, and paste in the values from Firebase Console &gt; Project settings &gt; Your apps. Then publish <b>firestore.rules</b> and enable Email/Password and Google sign-in.</div></div></div>
+
+<div id="login" class="center hide"><div class="card">
+ <h2>worldJobs</h2><p class="lead">Sign in to your dashboard.</p>
+ <div class="tabs"><button id="t-in" class="on">Sign in</button><button id="t-up">Create account</button></div>
+ <div id="up-extra" class="hide">
+  <label for="a-role">I am a</label><select id="a-role"><option value="employer">Employer / Recruiter</option><option value="seeker">Job seeker</option></select>
+  <label for="a-name">Full name</label><input id="a-name" autocomplete="name">
+  <div id="co-wrap"><label for="a-co">Company name</label><input id="a-co" autocomplete="organization"></div>
+ </div>
+ <label for="a-email">Email</label><input id="a-email" type="email" autocomplete="email">
+ <label for="a-pass">Password</label><input id="a-pass" type="password" autocomplete="current-password">
+ <div style="display:flex;gap:10px;margin-top:16px"><button class="btn p" id="a-go" style="flex:1">Sign in</button></div>
+ <button class="btn" id="a-google" style="width:100%;margin-top:10px">Continue with Google</button>
+ <button class="btn" id="a-forgot" style="width:100%;margin-top:10px;border:0;color:var(--royal)">Forgot password?</button>
+ <div class="msg" id="a-msg" role="status"></div>
+</div></div>
+
+<div id="pick" class="center hide"><div class="card"><h2>Choose account type</h2><p class="lead">Tell us how you’ll use worldJobs.</p>
+ <label for="p-name">Full name</label><input id="p-name"><label for="p-role">Account type</label><select id="p-role"><option value="employer">Employer / Recruiter</option><option value="seeker">Job seeker</option></select>
+ <div id="p-cow"><label for="p-co">Company name</label><input id="p-co"></div>
+ <button class="btn p" id="p-go" style="width:100%;margin-top:16px">Continue</button><div class="msg e" id="p-msg"></div></div></div>
+
+<div id="verify" class="center hide"><div class="card"><h2>Verify your email</h2><p class="lead">We sent a link to your email. Open it, then come back and refresh.</p>
+ <button class="btn p" id="v-refresh" style="width:100%">I’ve verified — refresh</button><button class="btn" id="v-resend" style="width:100%;margin-top:10px">Resend email</button><button class="btn" id="v-out" style="width:100%;margin-top:10px">Sign out</button><div class="msg" id="v-msg"></div></div></div>
+
+<div id="app" class="app hide">
+ <aside class="side" id="side"><div class="logo">worldJobs</div><div id="nav"></div><div class="who" id="who"></div><button class="nav" id="out" style="margin-top:8px;background:none;border:0;color:#c9d0ee;text-align:left;padding:12px;border-radius:10px;cursor:pointer">Sign out</button></aside>
+ <div class="main"><div class="top"><button class="burger" id="burger" aria-label="Menu">☰</button><h2 id="title"></h2></div>
+ <div class="content" id="content"></div>
+ <div class="foot">Developer: Zoya Naeem · worldJobs — Connecting Talent With Global Opportunities.</div></div>
+</div>
+<div id="modal" class="modal hide"></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,sendEmailVerification,sendPasswordResetEmail,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,doc,getDoc,getDocs,setDoc,addDoc,updateDoc,deleteDoc,query,where,limit,serverTimestamp,getCountFromServer} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* ====== 1. PASTE YOUR FIREBASE CONFIG HERE ====== */
+const firebaseConfig={apiKey:"PASTE_API_KEY",authDomain:"PASTE",projectId:"PASTE",appId:"PASTE"};
+/* ================================================ */
+const SUPER="zoya121300@gmail.com"; // UI hint only. Real security is in firestore.rules.
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const show=id=>{["cfg","login","pick","verify","app"].forEach(x=>$("#"+x).classList.toggle("hide",x!==id))};
+const toast=m=>{const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3000)};
+if(!firebaseConfig.apiKey||firebaseConfig.apiKey.startsWith("PASTE")){show("cfg");throw new Error("Firebase config missing")}
+const fb=initializeApp(firebaseConfig),auth=getAuth(fb),db=getFirestore(fb);
+let U=null,ROLE=null,PROFILE=null,view="",D={};
+const niceErr=e=>({"auth/invalid-credential":"Incorrect email or password.","auth/email-already-in-use":"That email already has an account. Sign in instead.","auth/weak-password":"Password must be at least 8 characters.","auth/popup-closed-by-user":"Google sign-in was cancelled.","auth/popup-blocked":"Your browser blocked the Google popup. Allow popups and try again.","auth/unauthorized-domain":"This domain isn’t in Firebase Authorized domains.","auth/network-request-failed":"Network error. Check your connection.","permission-denied":"You don’t have permission to do that."}[e.code]||"Something went wrong: "+(e.code||e.message));
+
+/* ---------- login / signup ---------- */
+let mode="in";
+function setMode(m){mode=m;$("#t-in").classList.toggle("on",m==="in");$("#t-up").classList.toggle("on",m==="up");$("#up-extra").classList.toggle("hide",m==="in");$("#a-go").textContent=m==="in"?"Sign in":"Create account";$("#a-pass").autocomplete=m==="in"?"current-password":"new-password"}
+$("#t-in").onclick=()=>setMode("in");$("#t-up").onclick=()=>setMode("up");
+$("#a-role").onchange=e=>$("#co-wrap").classList.toggle("hide",e.target.value!=="employer");
+$("#p-role").onchange=e=>$("#p-cow").classList.toggle("hide",e.target.value!=="employer");
+const msg=(t,ok)=>{const m=$("#a-msg");m.textContent=t;m.className="msg "+(ok?"o":"e")};
+async function makeProfile(u,role,name,company){
+ await setDoc(doc(db,"users",u.uid),{name,email:u.email,role,status:"ACTIVE",createdAt:serverTimestamp()});
+ if(role==="employer")await addDoc(collection(db,"companies"),{ownerId:u.uid,name:company||name,status:"PENDING",createdAt:serverTimestamp()});
+}
+$("#a-go").onclick=async()=>{
+ const email=$("#a-email").value.trim(),pass=$("#a-pass").value;msg("");
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return msg("Enter a valid email.");
+ try{
+  if(mode==="in"){await signInWithEmailAndPassword(auth,email,pass)}
+  else{
+   const name=$("#a-name").value.trim(),role=$("#a-role").value,co=$("#a-co").value.trim();
+   if(name.length<2)return msg("Enter your full name.");
+   if(role==="employer"&&!co)return msg("Enter your company name.");
+   if(!(pass.length>=8&&/[A-Z]/.test(pass)&&/[a-z]/.test(pass)&&/\d/.test(pass)))return msg("Password needs 8+ characters with upper case, lower case and a number.");
+   const c=await createUserWithEmailAndPassword(auth,email,pass);
+   await makeProfile(c.user,role,name,co);await sendEmailVerification(c.user);
+  }
+ }catch(e){msg(niceErr(e))}
+};
+$("#a-google").onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){msg(niceErr(e))}};
+$("#a-forgot").onclick=async()=>{const email=$("#a-email").value.trim();if(!email)return msg("Enter your email first.");
+ try{await sendPasswordResetEmail(auth,email)}catch(e){} msg("If an account exists, a reset link has been sent.",true)};
+$("#p-go").onclick=async()=>{const n=$("#p-name").value.trim(),r=$("#p-role").value,c=$("#p-co").value.trim();
+ if(n.length<2)return $("#p-msg").textContent="Enter your full name.";if(r==="employer"&&!c)return $("#p-msg").textContent="Enter your company name.";
+ try{await makeProfile(U,r,n,c);location.reload()}catch(e){$("#p-msg").textContent=niceErr(e)}};
+$("#v-refresh").onclick=()=>location.reload();
+$("#v-resend").onclick=async()=>{try{await sendEmailVerification(U);$("#v-msg").textContent="Email sent."}catch(e){$("#v-msg").textContent=niceErr(e)}};
+const out=()=>signOut(auth).then(()=>location.reload());$("#v-out").onclick=out;$("#out").onclick=out;
+
+/* ---------- session ---------- */
+onAuthStateChanged(auth,async u=>{
+ U=u;if(!u){setMode("in");return show("login")}
+ try{
+  if(!u.emailVerified)return show("verify");
+  const tok=await u.getIdTokenResult(true);
+  const isAdmin=tok.claims.admin===true||(u.email||"").toLowerCase()===SUPER;
+  let snap=await getDoc(doc(db,"users",u.uid));
+  if(!snap.exists()){
+   if(isAdmin){await setDoc(doc(db,"users",u.uid),{name:u.displayName||"Super Admin",email:u.email,role:"admin",status:"ACTIVE",createdAt:serverTimestamp()});snap=await getDoc(doc(db,"users",u.uid))}
+   else{$("#p-name").value=u.displayName||"";return show("pick")}
+  }
+  PROFILE=snap.data();
+  if(PROFILE.status==="REMOVED"){await signOut(auth);show("login");return msg("This account has been removed.")}
+  ROLE=isAdmin?"admin":PROFILE.role;
+  $("#who").textContent=(isAdmin?"Super Admin · ":ROLE+" · ")+u.email;
+  buildNav();show("app");go(NAV[0][0]);
+ }catch(e){show("login");msg(niceErr(e))}
+});
+
+/* ---------- navigation ---------- */
+let NAV=[];
+function buildNav(){
+ NAV=ROLE==="admin"?[["dashboard","Dashboard"],["jobs","Jobs"],["users","Users"],["companies","Companies"],["countries","Countries"],["categories","Categories"]]
+  :ROLE==="employer"?[["overview","Overview"],["myjobs","My Jobs"],["company","My Company"]]:[["seeker","Account"]];
+ $("#nav").innerHTML=NAV.map(([k,l])=>`<button class="nav" data-k="${k}">${l}</button>`).join("");
+}
+$("#nav").onclick=e=>{const b=e.target.closest("[data-k]");if(b){go(b.dataset.k);$("#side").classList.remove("open")}};
+$("#burger").onclick=()=>$("#side").classList.toggle("open");
+async function load(name,constraints=[]){const s=await getDocs(query(collection(db,name),...constraints,limit(300)));D[name]=s.docs.map(d=>({id:d.id,...d.data()}));return D[name]}
+async function go(k){view=k;document.querySelectorAll("#nav .nav").forEach(b=>b.classList.toggle("on",b.dataset.k===k));
+ $("#title").textContent=(NAV.find(n=>n[0]===k)||[,""])[1];$("#content").innerHTML='<div class="empty">Loading…</div>';
+ try{await R[k]()}catch(e){$("#content").innerHTML=`<div class="warn">${esc(niceErr(e))}</div>`}}
+const tbl=(cols,rows)=>rows.length?`<div class="tw"><table><thead><tr>${cols.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:`<div class="empty">Nothing here yet.</div>`;
+const pill=s=>`<span class="pill ${esc(s)}">${esc(s)}</span>`;
+const btn=(a,id,l,c="")=>`<button class="btn s ${c}" data-a="${a}" data-id="${esc(id)}">${l}</button>`;
+
+/* ---------- modal form helper ---------- */
+function form(title,fields,init,save){
+ const m=$("#modal");m.classList.remove("hide");
+ m.innerHTML=`<div class="card"><h2>${esc(title)}</h2><form id="mf" novalidate><div class="grid2">${fields.map(f=>{const v=init[f.k]??"",id="f_"+f.k;
+  const inp=f.t==="select"?`<select id="${id}">${f.o.map(o=>`<option ${o===v?"selected":""}>${esc(o)}</option>`).join("")}</select>`:f.t==="textarea"?`<textarea id="${id}">${esc(v)}</textarea>`:`<input id="${id}" type="${f.t||"text"}" value="${esc(v)}">`;
+  return `<div style="${f.t==="textarea"?"grid-column:1/-1":""}"><label for="${id}">${f.l}${f.req?" *":""}</label>${inp}</div>`}).join("")}</div>
+  <div class="msg e" id="mm"></div><div style="display:flex;gap:10px;margin-top:14px"><button class="btn p" style="flex:1">Save</button><button type="button" class="btn" id="mc">Cancel</button></div></form></div>`;
+ $("#mc").onclick=()=>m.classList.add("hide");
+ $("#mf").onsubmit=async e=>{e.preventDefault();const d={};
+  for(const f of fields){let v=$("#f_"+f.k).value.trim();if(f.req&&!v)return $("#mm").textContent=f.l+" is required.";
+   if(f.t==="number")v=v===""?null:Number(v);if(f.min&&v!==null&&String(v).length<f.min)return $("#mm").textContent=f.l+" is too short.";
+   if(f.t==="url"&&v&&!/^https:\/\/[^\s]+\.[^\s]+$/.test(v))return $("#mm").textContent="Apply link must start with https://";d[f.k]=v}
+  try{await save(d);m.classList.add("hide");toast("Saved");go(view)}catch(err){$("#mm").textContent=niceErr(err)}};
+}
+const view_=(title,obj)=>{const m=$("#modal");m.classList.remove("hide");m.innerHTML=`<div class="card"><h2>${esc(title)}</h2>${Object.entries(obj).map(([k,v])=>`<p style="margin:8px 0"><b>${esc(k)}:</b> ${esc(v&&v.seconds?new Date(v.seconds*1e3).toLocaleString():v)}</p>`).join("")}<button class="btn" id="mc" style="margin-top:10px">Close</button></div>`;$("#mc").onclick=()=>m.classList.add("hide")};
+
+/* ---------- job form fields (shared) ---------- */
+const TYPES=["Full-time","Part-time","Internship","Contract","Freelance"],MODES=["Remote","Hybrid","Onsite"],CUR=["USD","GBP","EUR","CAD","AUD","AED","SAR","PKR","INR","SGD"];
+async function jobFields(admin){
+ const [c,k]=await Promise.all([load("countries"),load("categories")]);
+ const cn=c.filter(x=>x.active!==false).map(x=>x.name),kn=k.map(x=>x.name);
+ if(!cn.length||!kn.length)throw Object.assign(new Error("An admin must add at least one country and one category first."),{code:"setup"});
+ const f=[{k:"title",l:"Job title",req:1,min:3},{k:"company",l:"Company",req:1},{k:"country",l:"Country",t:"select",o:cn},{k:"city",l:"City",req:1},{k:"category",l:"Category",t:"select",o:kn},{k:"employmentType",l:"Job type",t:"select",o:TYPES},{k:"workMode",l:"Work mode",t:"select",o:MODES},
+  {k:"salaryMin",l:"Salary from (optional)",t:"number"},{k:"salaryMax",l:"Salary to (optional)",t:"number"},{k:"currency",l:"Currency",t:"select",o:CUR},{k:"applyUrl",l:"Apply link (https://)",t:"url",req:1},{k:"description",l:"Description",t:"textarea",req:1,min:30}];
+ if(admin)f.push({k:"status",l:"Status",t:"select",o:["PENDING","APPROVED","REJECTED","CLOSED"]});return f}
+const jobErr=e=>{if(e.code==="setup")toast(e.message);else toast(niceErr(e))};
+
+/* ---------- views ---------- */
+const R={
+ async dashboard(){
+  const n=async(c,q=[])=>(await getCountFromServer(q.length?query(collection(db,c),...q):collection(db,c))).data().count;
+  const [u,j,c,k,p,cp]=await Promise.all([n("users"),n("jobs"),n("companies"),n("countries"),n("jobs",[where("status","==","PENDING")]),n("companies",[where("status","==","PENDING")])]);
+  $("#content").innerHTML=`<div class="stats">${[["Total users",u],["Total jobs",j],["Total companies",c],["Total countries",k],["Jobs awaiting approval",p],["Companies awaiting approval",cp]].map(([l,v])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("")}</div><div class="warn">Only the Super Admin can approve, reject or delete. Pending items are in Jobs and Companies.</div>`},
+ async jobs(){
+  const j=await load("jobs");
+  $("#content").innerHTML=`<div class="bar"><b>${j.length} jobs</b><button class="btn p" data-a="addjob">+ Add job</button></div>`+tbl(["Title","Company","Country","Status","Views","Actions"],j.map(x=>[esc(x.title),esc(x.company),esc(x.country),pill(x.status),x.views||0,
+   `<div class="acts">${x.status!=="APPROVED"?btn("jstat:APPROVED",x.id,"Approve","g"):""}${x.status!=="REJECTED"?btn("jstat:REJECTED",x.id,"Reject","r"):""}${btn("editjob",x.id,"Edit")}${btn("deljob",x.id,"Delete","r")}</div>`]))},
+ async users(){
+  const u=await load("users");
+  $("#content").innerHTML=`<div class="bar"><b>${u.length} users</b></div>`+tbl(["Name","Email","Role","Status","Actions"],u.map(x=>[esc(x.name),esc(x.email),esc(x.role),pill(x.status),
+   `<div class="acts">${btn("viewuser",x.id,"View")}${x.role!=="admin"&&x.id!==U.uid&&x.status!=="REMOVED"?btn("rmuser",x.id,"Remove","r"):""}${x.status==="REMOVED"?btn("restore",x.id,"Restore","g"):""}</div>`]))+`<p class="lead" style="margin-top:12px">Remove blocks the account from signing in to worldJobs. To also delete the login itself, use Firebase Console &gt; Authentication.</p>`},
+ async companies(){
+  const c=await load("companies");
+  $("#content").innerHTML=`<div class="bar"><b>${c.length} companies</b></div>`+tbl(["Company","Owner","Status","Actions"],c.map(x=>[esc(x.name),esc(x.ownerId),pill(x.status),
+   `<div class="acts">${x.status!=="APPROVED"?btn("cstat:APPROVED",x.id,"Approve","g"):""}${x.status!=="REJECTED"?btn("cstat:REJECTED",x.id,"Reject","r"):""}</div>`]))},
+ async countries(){
+  const c=await load("countries");
+  $("#content").innerHTML=`<div class="bar"><b>${c.length} countries</b><button class="btn p" data-a="addcountry">+ Add country</button></div>`+tbl(["Country","Code","Active","Actions"],c.map(x=>[esc(x.name),esc(x.code),x.active===false?"No":"Yes",`<div class="acts">${btn("editcountry",x.id,"Edit")}${btn("delcountry",x.id,"Delete","r")}</div>`]))},
+ async categories(){
+  const c=await load("categories");
+  $("#content").innerHTML=`<div class="bar"><b>${c.length} categories</b><button class="btn p" data-a="addcat">+ Add category</button></div>`+tbl(["Category","Actions"],c.map(x=>[esc(x.name),`<div class="acts">${btn("editcat",x.id,"Edit")}${btn("delcat",x.id,"Delete","r")}</div>`]))},
+ /* employer */
+ async overview(){
+  const [j,a]=await Promise.all([load("jobs",[where("ownerId","==",U.uid)]),load("applications",[where("employerId","==",U.uid)])]);
+  const views=j.reduce((s,x)=>s+(x.views||0),0),live=j.filter(x=>x.status==="APPROVED").length,pend=j.filter(x=>x.status==="PENDING").length;
+  $("#content").innerHTML=`<div class="stats">${[["My jobs",j.length],["Live jobs",live],["Awaiting approval",pend],["Total views",views],["Applications",a.length]].map(([l,v])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("")}</div>`+(j.length?"":`<div class="empty">You haven’t posted a job yet. Go to My Jobs to post your first one.</div>`)},
+ async myjobs(){
+  const [j,a]=await Promise.all([load("jobs",[where("ownerId","==",U.uid)]),load("applications",[where("employerId","==",U.uid)])]);
+  const cnt={};a.forEach(x=>cnt[x.jobId]=(cnt[x.jobId]||0)+1);
+  $("#content").innerHTML=`<div class="bar"><b>${j.length} jobs</b><button class="btn p" data-a="postjob">+ Post new job</button></div><p class="lead">New and edited jobs wait for admin approval before they appear publicly.</p>`+
+   tbl(["Title","Status","Views","Applications","Actions"],j.map(x=>[esc(x.title),pill(x.status),x.views||0,cnt[x.id]||0,`<div class="acts">${x.status!=="CLOSED"?btn("editmine",x.id,"Edit"):""}${x.status!=="CLOSED"?btn("closejob",x.id,"Close job","r"):""}</div>`]))},
+ async company(){
+  const c=await load("companies",[where("ownerId","==",U.uid)]);
+  $("#content").innerHTML=c.length?tbl(["Company","Status"],c.map(x=>[esc(x.name),pill(x.status)]))+`<p class="lead" style="margin-top:12px">Your company must be approved by an admin to be shown publicly.</p>`:`<div class="empty">No company profile found.</div>`},
+ async seeker(){$("#content").innerHTML=`<div class="empty">Job seeker accounts can browse and apply to jobs on the main worldJobs site. Dashboards are for employers and admins.</div>`}
+};
+
+/* ---------- actions ---------- */
+const find=(n,id)=>(D[n]||[]).find(x=>x.id===id);
+const ok=(m)=>confirm(m);
+document.addEventListener("click",async e=>{
+ const b=e.target.closest("[data-a]");if(!b||ROLE===null)return;const [a,arg]=b.dataset.a.split(":"),id=b.dataset.id;
+ try{
+  if(a==="addjob"||a==="postjob"){const f=await jobFields(ROLE==="admin");
+   return form(ROLE==="admin"?"Add job":"Post new job",f,{company:ROLE==="employer"?(D.companies?.[0]?.name||""):"",currency:"USD",status:"APPROVED"},async d=>{
+    if(ROLE==="admin")return addDoc(collection(db,"jobs"),{...d,ownerId:U.uid,views:0,source:"Admin",datePosted:new Date().toISOString(),createdAt:serverTimestamp()});
+    return addDoc(collection(db,"jobs"),{...d,ownerId:U.uid,status:"PENDING",views:0,source:"Direct employer",datePosted:new Date().toISOString(),createdAt:serverTimestamp()})})}
+  if(a==="editjob"||a==="editmine"){const f=await jobFields(a==="editjob"),j=find("jobs",id);
+   return form("Edit job",f,j,d=>{const upd=a==="editjob"?d:{...d,status:"PENDING"};return updateDoc(doc(db,"jobs",id),upd)})}
+  if(a==="jstat"){await updateDoc(doc(db,"jobs",id),{status:arg});toast("Job "+arg.toLowerCase());return go(view)}
+  if(a==="deljob"){if(ok("Delete this job permanently?")){await deleteDoc(doc(db,"jobs",id));toast("Deleted");go(view)}return}
+  if(a==="closejob"){if(ok("Close this job? It will no longer be shown.")){await updateDoc(doc(db,"jobs",id),{status:"CLOSED"});toast("Closed");go(view)}return}
+  if(a==="cstat"){await updateDoc(doc(db,"companies",id),{status:arg});toast("Company "+arg.toLowerCase());return go(view)}
+  if(a==="viewuser"){const u=find("users",id);return view_("User details",{Name:u.name,Email:u.email,Role:u.role,Status:u.status,Joined:u.createdAt,"User ID":u.id})}
+  if(a==="rmuser"){if(ok("Remove this user? They will be blocked from signing in.")){await updateDoc(doc(db,"users",id),{status:"REMOVED"});toast("User removed");go(view)}return}
+  if(a==="restore"){await updateDoc(doc(db,"users",id),{status:"ACTIVE"});toast("User restored");return go(view)}
+  const cf=[{k:"name",l:"Country name",req:1},{k:"code",l:"Code (e.g. PK)",req:1},{k:"active",l:"Active",t:"select",o:["Yes","No"]}];
+  if(a==="addcountry")return form("Add country",cf,{active:"Yes"},d=>addDoc(collection(db,"countries"),{name:d.name,code:d.code.toUpperCase(),active:d.active==="Yes"}));
+  if(a==="editcountry"){const c=find("countries",id);return form("Edit country",cf,{...c,active:c.active===false?"No":"Yes"},d=>updateDoc(doc(db,"countries",id),{name:d.name,code:d.code.toUpperCase(),active:d.active==="Yes"}))}
+  if(a==="delcountry"){if(ok("Delete this country?")){await deleteDoc(doc(db,"countries",id));toast("Deleted");go(view)}return}
+  const kf=[{k:"name",l:"Category name",req:1}];
+  if(a==="addcat")return form("Add category",kf,{},d=>addDoc(collection(db,"categories"),d));
+  if(a==="editcat")return form("Edit category",kf,find("categories",id),d=>updateDoc(doc(db,"categories",id),d));
+  if(a==="delcat"){if(ok("Delete this category?")){await deleteDoc(doc(db,"categories",id));toast("Deleted");go(view)}return}
+ }catch(err){jobErr(err)}
+});
+</script>
+</body>
+</html>
