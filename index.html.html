@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>worldJobs — Find Your Next Opportunity Anywhere in the World</title>
+<style>
+:root{--navy:#0a1233;--royal:#2f5bff;--violet:#7c4dff;--ink:#0f1737;--mute:#5b6488;--line:#e3e6f4;--tint:#f5f6fd;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100%;background:var(--tint);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.12;margin:0;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #7b97ff;outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.hide{display:none!important}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(10,18,51,.88);backdrop-filter:blur(14px);color:#fff}
+.bar{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}
+.logo svg{width:32px;height:32px}
+nav.links{display:flex;gap:24px;font-size:15px;color:#c9d0ee}nav.links a:hover,nav.links a[aria-current]{color:#fff}
+.btns{display:flex;gap:10px;align-items:center}
+.btn{border:0;border-radius:12px;padding:11px 18px;font-weight:600;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.primary{background:linear-gradient(135deg,var(--royal),var(--violet));color:#fff;box-shadow:0 8px 22px rgba(79,70,229,.35)}
+.ghost{background:rgba(255,255,255,.09);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.outline{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.burger{display:none;background:none;border:0;color:#fff;width:46px;height:46px}
+.burger span{display:block;width:22px;height:2px;background:#fff;margin:5px auto;transition:transform .2s,opacity .2s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.drawer{display:none;flex-direction:column;padding:6px 20px 18px;border-top:1px solid rgba(255,255,255,.1)}
+.drawer.open{display:flex}.drawer a{padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.08)}
+/* hero */
+.hero{background:radial-gradient(800px 420px at 85% 0,rgba(124,77,255,.4),transparent 60%),radial-gradient(600px 400px at 0 100%,rgba(47,91,255,.35),transparent 60%),var(--navy);color:#fff;padding:60px 0 84px}
+.hero h1{font-size:clamp(34px,5vw,58px);font-weight:800;max-width:17ch}
+.hero p{font-size:18px;color:#c9d0ee;max-width:56ch;margin:18px 0 0}
+.search{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:10px;background:#fff;border-radius:18px;padding:10px;margin-top:32px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.search label{display:block;padding:6px 12px 0;font-size:12px;font-weight:600;color:var(--mute)}
+.search .cell{border-radius:12px}.search .cell:focus-within{background:var(--tint)}
+.search input{width:100%;border:0;background:none;padding:2px 12px 8px;color:var(--ink);height:34px}
+.search input:focus{outline:0}
+.search .btn{height:100%;min-height:56px;padding:0 28px}
+.sections section{padding:56px 0 0}
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:20px}
+.sec-h h2{font-size:clamp(24px,3vw,32px)}.sec-h a{color:var(--royal);font-weight:600;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.cat{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;font-weight:600;display:flex;gap:10px;align-items:center;transition:border-color .15s,transform .15s,box-shadow .15s;color:var(--ink)}
+.cat:hover{border-color:var(--royal);transform:translateY(-2px);box-shadow:0 8px 20px rgba(47,60,140,.1)}
+.cat svg{width:20px;height:20px;color:var(--royal)}
+.countries{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.country{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;text-align:left;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.country:hover{border-color:var(--royal);box-shadow:0 8px 20px rgba(47,60,140,.1)}
+.country b{display:block}.country small{color:var(--mute)}
+.empty{background:#fff;border:1.5px dashed #c9cfeb;border-radius:18px;padding:30px 24px;text-align:center;color:var(--mute)}
+.empty h3{color:var(--ink);font-size:19px;margin-bottom:6px}.empty p{margin:0 auto 16px;max-width:52ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.job{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;transition:box-shadow .2s,transform .2s}
+.job:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(47,60,140,.12)}
+.job h3{font-size:18px}.job .co{color:var(--mute);font-size:14px;margin:4px 0 12px}
+.tag{display:inline-block;background:var(--tint);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;margin:0 6px 6px 0}
+.src{font-size:12px;color:var(--mute);margin-top:8px}
+.cta{margin-top:64px;background:linear-gradient(135deg,#1a2a8a,#5b3fd1);color:#fff;border-radius:24px;padding:40px 32px;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+.cta h2{font-size:clamp(24px,3vw,34px);max-width:20ch}.cta p{margin:8px 0 0;color:#dbe0ff;max-width:46ch}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}.rc h3{font-size:18px;margin-bottom:6px}.rc p{margin:0;color:var(--mute);font-size:15px}
+footer{background:var(--navy);color:#9aa5d6;font-size:14px;margin-top:72px;padding:34px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-between;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+/* search page */
+.sp{padding:28px 0 0}
+.sp .top{background:var(--navy);padding:22px 0 26px;color:#fff}
+.sp .top .search{margin-top:0;box-shadow:none}
+.layout{display:grid;grid-template-columns:280px 1fr;gap:24px;margin-top:24px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.panel h3{font-size:15px;margin:14px 0 8px}.panel h3:first-child{margin-top:0}
+.panel select,.panel input[type=text],.panel input[type=number]{width:100%;height:42px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:#fff;color:var(--ink)}
+.panel select:focus,.panel input:focus{outline:0;border-color:var(--royal);box-shadow:0 0 0 3px rgba(47,91,255,.15)}
+.chk{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:15px}.chk input{width:18px;height:18px;accent-color:var(--royal)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.rbar select{height:42px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:#fff;color:var(--ink)}
+.ftog{display:none}
+.pager{display:flex;justify-content:center;gap:10px;margin-top:20px}
+@media(max-width:900px){
+ nav.links,.btns .btn{display:none}.burger{display:block}
+ .search{grid-template-columns:1fr}.search .btn{min-height:50px}
+ .res{grid-template-columns:1fr}
+ .layout{grid-template-columns:1fr}.ftog{display:inline-flex}.panel.fp{display:none}.panel.fp.open{display:block}
+ .cta{padding:28px 22px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4d7bff"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs></svg>
+
+<header>
+ <div class="wrap bar">
+  <a class="logo" href="#home"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="url(#lg)"/><circle cx="16" cy="16" r="8" fill="none" stroke="#fff" stroke-width="1.8"/><ellipse cx="16" cy="16" rx="3.4" ry="8" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M8 16h16" stroke="#fff" stroke-width="1.5"/></svg>worldJobs</a>
+  <nav class="links"><a href="#home" id="n-home">Home</a><a href="#jobs" id="n-jobs">Find Jobs</a><a href="#countries">Countries</a><a href="#companies">Companies</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <div class="btns"><a class="btn ghost" href="worldjobs-dashboard.html">Log in</a><a class="btn primary" href="worldjobs-dashboard.html">Sign up</a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
+ </div>
+ <div class="drawer" id="drawer"><a href="#home">Home</a><a href="#jobs">Find Jobs</a><a href="#countries">Countries</a><a href="#companies">Companies</a><a href="#about">About</a><a href="#contact">Contact</a>
+  <a class="btn primary" style="margin-top:12px" href="worldjobs-dashboard.html">Sign up</a></div>
+</header>
+
+<!-- search bar (shared) -->
+<template id="sb"><form class="search" novalidate>
+ <div class="cell"><label for="q-title">Job title</label><input id="q-title" placeholder="e.g. Data analyst" autocomplete="off"></div>
+ <div class="cell"><label for="q-co">Company</label><input id="q-co" placeholder="Any company" autocomplete="off"></div>
+ <div class="cell"><label for="q-loc">Location</label><input id="q-loc" placeholder="City or country" autocomplete="off"></div>
+ <button class="btn primary" type="submit">Search Jobs</button></form></template>
+
+<!-- HOME -->
+<main id="home-v">
+ <section class="hero"><div class="wrap">
+  <h1>Find Your Next Opportunity Anywhere in the World.</h1>
+  <p>Discover global careers, connect with employers and take your professional journey further.</p>
+  <div id="hero-sb"></div>
+ </div></section>
+ <div class="wrap sections">
+  <section><div class="sec-h"><h2>Explore countries</h2></div><div class="countries" id="countries"></div>
+   <p style="color:var(--mute);font-size:14px;margin:12px 0 0">A country shows live job coverage only after a working source is connected for it.</p></section>
+  <section><div class="sec-h"><h2>Popular job categories</h2></div><div class="chips" id="cats"></div></section>
+  <section id="sec-latest"></section>
+  <section id="sec-featured"></section>
+  <section id="sec-remote"></section>
+  <section id="sec-intern"></section>
+  <section id="sec-gov"></section>
+  <div class="cta"><div><h2>Hiring? Reach talent worldwide.</h2><p>Create a company profile and post vacancies. Every job is reviewed before it goes live.</p></div>
+   <a class="btn" style="background:#fff;color:#2a2f8f" href="worldjobs-dashboard.html">Post a Job</a></div>
+  <section><div class="sec-h"><h2>Career resources</h2></div>
+   <div class="res"><div class="rc"><h3>Write a CV that gets read</h3><p>Guides on structure, keywords and tailoring for each country.</p></div><div class="rc"><h3>Prepare for interviews</h3><p>Common questions and how to answer them with real examples.</p></div><div class="rc"><h3>Work abroad safely</h3><p>How to spot scams and check an employer before you apply.</p></div></div></section>
+ </div>
+</main>
+
+<!-- JOBS -->
+<main id="jobs-v" class="hide">
+ <div class="sp"><div class="top"><div class="wrap" id="jobs-sb"></div></div>
+ <div class="wrap"><div class="layout">
+  <aside><button class="btn outline ftog" id="ftog" style="width:100%;margin-bottom:12px" aria-expanded="false">Filters</button>
+  <div class="panel fp" id="fp">
+   <h3>Country</h3><select id="f-country"><option value="">All countries</option></select>
+   <h3>City</h3><input type="text" id="f-city" placeholder="Any city">
+   <h3>Category</h3><select id="f-cat"><option value="">All categories</option></select>
+   <h3>Employment type</h3><div id="f-type"></div>
+   <h3>Work mode</h3><div id="f-mode"></div>
+   <h3>Experience</h3><select id="f-exp"><option value="">Any level</option><option>Entry</option><option>Mid</option><option>Senior</option><option>Lead</option></select>
+   <h3>Salary</h3><div class="two"><input type="number" id="f-sal" placeholder="Minimum" min="0"><select id="f-cur"><option>USD</option><option>GBP</option><option>EUR</option><option>CAD</option><option>AUD</option><option>AED</option><option>SAR</option><option>PKR</option><option>INR</option><option>SGD</option></select></div>
+   <h3>Posted</h3><select id="f-date"><option value="">Any time</option><option value="1">Last 24 hours</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select>
+   <button class="btn outline" id="clear" style="width:100%;margin-top:16px">Clear filters</button>
+  </div></aside>
+  <section><div class="rbar"><b id="count" aria-live="polite"></b>
+   <label>Sort <select id="sort"><option value="new">Newest</option><option value="rel">Relevance</option><option value="sal">Salary (where listed)</option></select></label></div>
+   <div id="results"></div><div class="pager hide" id="pager"><button class="btn outline" id="prev">Previous</button><button class="btn outline" id="next">Next</button></div></section>
+ </div></div></div>
+</main>
+
+<!-- other pages -->
+<main id="soon-v" class="hide"><div class="wrap" style="padding:80px 20px"><div class="empty"><h3 id="soon-t">Coming soon</h3><p>This page is part of a later phase of worldJobs.</p><a class="btn primary" href="#home">Back to home</a></div></div></main>
+
+<footer><div class="wrap"><div><div class="logo" style="color:#fff;margin-bottom:6px">worldJobs</div>Connecting Talent With Global Opportunities.</div>
+ <nav><a href="#about">About</a><a href="#jobs">Find Jobs</a><a href="#companies">Employers</a><a href="#home">Career Resources</a><a href="#contact">Contact</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms and Conditions</a></nav>
+ <div>© 2026 worldJobs</div></div></footer>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+/* ===== Data layer: empty until a real source is connected. No sample jobs. ===== */
+var JOBS=[]; // normalized job objects will be loaded here from the backend (status APPROVED only)
+var COUNTRIES=['Pakistan','United Kingdom','United States','Canada','Australia','United Arab Emirates','Saudi Arabia','Germany','France','Netherlands','India','Singapore'];
+var CATS=['Technology & AI','Engineering','Healthcare','Finance & Accounting','Education','Marketing & Sales','Design & Creative','Customer Support','Operations & Logistics','Legal','Human Resources','Hospitality'];
+var TYPES=['Full-time','Part-time','Internship','Contract','Freelance'],MODES=['Remote','Hybrid','Onsite'];
+var CONNECTED={}; // country -> true once a working source is connected
+var st={q:{},page:1,size:10},ICON='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="14" height="10" rx="2"/><path d="M7 6V4h6v2"/></svg>';
+/* build static UI */
+function mount(id){var f=document.importNode($('#sb').content,true);$(id).appendChild(f);return $(id).querySelector('form')}
+var hf=mount('#hero-sb'),jf=mount('#jobs-sb');
+function fillCountries(){var h='';COUNTRIES.forEach(function(c){h+='<button class="country" data-c="'+c+'"><b>'+c+'</b><small>'+(CONNECTED[c]?'Live jobs':'No source connected yet')+'</small></button>'});$('#countries').innerHTML=h}
+fillCountries();
+$('#countries').onclick=function(e){var b=e.target.closest('.country');if(!b)return;$('#f-country').value=b.dataset.c;location.hash='jobs';apply()};
+var ch='';CATS.forEach(function(c){ch+='<button class="cat" data-c="'+c+'">'+ICON+c+'</button>'});$('#cats').innerHTML=ch;
+$('#cats').onclick=function(e){var b=e.target.closest('.cat');if(!b)return;$('#f-cat').value=b.dataset.c;location.hash='jobs';apply()};
+COUNTRIES.forEach(function(c){var o=document.createElement('option');o.textContent=c;$('#f-country').appendChild(o)});
+CATS.forEach(function(c){var o=document.createElement('option');o.textContent=c;$('#f-cat').appendChild(o)});
+function checks(id,arr){$(id).innerHTML=arr.map(function(t){return '<label class="chk"><input type="checkbox" value="'+t+'">'+t+'</label>'}).join('')}
+checks('#f-type',TYPES);checks('#f-mode',MODES);
+/* empty-state sections */
+function sec(id,title,msg){$(id).innerHTML='<div class="sec-h"><h2>'+title+'</h2><a href="#jobs">View all</a></div><div class="empty"><h3>No '+title.toLowerCase()+' yet</h3><p>'+msg+'</p></div>'}
+var M='Listings appear here after an employer’s vacancy is approved or a job source is connected. Nothing is shown until then.';
+sec('#sec-latest','Latest jobs',M);sec('#sec-featured','Featured companies','Companies appear here once they have an approved profile.');sec('#sec-remote','Remote opportunities',M);sec('#sec-intern','Internship opportunities',M);sec('#sec-gov','Government jobs','Government listings need a connected source such as USAJOBS, which requires your own API key.');
+/* ===== real filter logic ===== */
+function val(id){return $(id).value}
+function checked(id){return Array.prototype.map.call(document.querySelectorAll(id+' input:checked'),function(i){return i.value})}
+function filterJobs(list,f){
+ var now=Date.now(),t=(f.title||'').toLowerCase(),co=(f.co||'').toLowerCase(),loc=(f.loc||'').toLowerCase();
+ return list.filter(function(j){
+  if(t&&(j.title||'').toLowerCase().indexOf(t)<0)return false;
+  if(co&&(j.company||'').toLowerCase().indexOf(co)<0)return false;
+  if(loc&&((j.city||'')+' '+(j.country||'')+' '+(j.location||'')).toLowerCase().indexOf(loc)<0)return false;
+  if(f.country&&j.country!==f.country)return false;
+  if(f.city&&(j.city||'').toLowerCase().indexOf(f.city.toLowerCase())<0)return false;
+  if(f.cat&&j.category!==f.cat)return false;
+  if(f.types.length&&f.types.indexOf(j.employmentType)<0)return false;
+  if(f.modes.length&&f.modes.indexOf(j.workMode)<0)return false;
+  if(f.exp&&j.experience!==f.exp)return false;
+  if(f.sal&&!(j.salaryMin&&j.currency===f.cur&&j.salaryMin>=f.sal))return false;
+  if(f.days&&!(j.datePosted&&now-new Date(j.datePosted).getTime()<=f.days*864e5))return false;
+  return true})}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function card(j){return '<article class="job"><h3>'+esc(j.title)+'</h3><div class="co">'+esc(j.company)+' · '+esc(j.location)+'</div>'+
+ [j.employmentType,j.workMode,j.experience].filter(Boolean).map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join('')+
+ (j.salaryMin?'<div>'+esc(j.currency)+' '+esc(j.salaryMin)+(j.salaryMax?'–'+esc(j.salaryMax):'')+'</div>':'')+
+ '<div class="src">Source: '+esc(j.source)+'</div></article>'}
+function apply(){
+ var f={title:val('#q-title'),co:val('#q-co'),loc:val('#q-loc'),country:val('#f-country'),city:val('#f-city'),cat:val('#f-cat'),types:checked('#f-type'),modes:checked('#f-mode'),exp:val('#f-exp'),sal:+val('#f-sal')||0,cur:val('#f-cur'),days:+val('#f-date')||0};
+ var r=filterJobs(JOBS,f),s=val('#sort');
+ if(s==='new')r.sort(function(a,b){return new Date(b.datePosted)-new Date(a.datePosted)});
+ if(s==='sal')r.sort(function(a,b){return (b.salaryMin||-1)-(a.salaryMin||-1)});
+ var pages=Math.max(1,Math.ceil(r.length/st.size));if(st.page>pages)st.page=pages;
+ $('#count').textContent=r.length+(r.length===1?' job found':' jobs found');
+ if(!r.length){
+  var active=f.title||f.co||f.loc||f.country||f.city||f.cat||f.types.length||f.modes.length||f.exp||f.sal||f.days;
+  $('#results').innerHTML='<div class="empty"><h3>'+(JOBS.length?'No jobs match these filters':'No jobs are listed yet')+'</h3><p>'+(JOBS.length?'Try removing a filter or searching a wider location.':'worldJobs only shows real vacancies. Jobs will appear once employers post and an admin approves them, or once job sources are connected.')+'</p>'+(active?'<button class="btn outline" id="clear2">Clear filters</button> ':'')+'<a class="btn primary" href="worldjobs-dashboard.html">Post a Job</a></div>';
+  var c2=$('#clear2');if(c2)c2.onclick=clear;$('#pager').classList.add('hide');return}
+ var start=(st.page-1)*st.size;$('#results').innerHTML='<div class="cards">'+r.slice(start,start+st.size).map(card).join('')+'</div>';
+ $('#pager').classList.toggle('hide',pages<2);$('#prev').disabled=st.page<=1;$('#next').disabled=st.page>=pages}
+function clear(){['#q-title','#q-co','#q-loc','#f-city','#f-sal'].forEach(function(i){$(i).value=''});['#f-country','#f-cat','#f-exp','#f-date'].forEach(function(i){$(i).value=''});
+ document.querySelectorAll('#fp input[type=checkbox]').forEach(function(c){c.checked=false});st.page=1;apply()}
+$('#clear').onclick=clear;$('#prev').onclick=function(){st.page--;apply()};$('#next').onclick=function(){st.page++;apply()};
+['#f-country','#f-cat','#f-exp','#f-date','#f-cur','#sort'].forEach(function(i){$(i).onchange=function(){st.page=1;apply()}});
+['#f-city','#f-sal'].forEach(function(i){$(i).oninput=function(){st.page=1;apply()}});
+document.querySelectorAll('#fp input[type=checkbox]').forEach(function(c){c.onchange=function(){st.page=1;apply()}});
+/* search forms keep each other in sync */
+function sync(from){['#q-title','#q-co','#q-loc'].forEach(function(i){var els=document.querySelectorAll(i);els.forEach(function(e){if(e!==from&&from.id===e.id)e.value=from.value})})}
+document.querySelectorAll('.search input').forEach(function(i){i.addEventListener('input',function(){sync(i);if(!$('#jobs-v').classList.contains('hide')){st.page=1;apply()}})});
+[hf,jf].forEach(function(f){f.onsubmit=function(e){e.preventDefault();location.hash='jobs';st.page=1;apply()}});
+$('#ftog').onclick=function(){var o=$('#fp').classList.toggle('open');this.setAttribute('aria-expanded',o)};
+/* nav */
+var b=$('#burger'),d=$('#drawer');b.onclick=function(){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')};
+d.addEventListener('click',function(e){if(e.target.tagName==='A'){d.classList.remove('open');b.setAttribute('aria-expanded','false')}});
+var names={companies:'Companies',about:'About worldJobs',contact:'Contact',privacy:'Privacy Policy',terms:'Terms and Conditions'};
+function route(){var h=location.hash.slice(1)||'home',v=h==='home'?'home':h==='jobs'?'jobs':h==='countries'?'home':'soon';
+ $('#home-v').classList.toggle('hide',v!=='home');$('#jobs-v').classList.toggle('hide',v!=='jobs');$('#soon-v').classList.toggle('hide',v!=='soon');
+ if(v==='soon')$('#soon-t').textContent=names[h]||'Page not found';
+ $('#n-home').toggleAttribute('aria-current',v==='home');$('#n-jobs').toggleAttribute('aria-current',v==='jobs');
+ if(h==='countries'){var c=$('#countries');c&&c.scrollIntoView({behavior:'smooth'})}else window.scrollTo(0,0);
+ if(v==='jobs')apply()}
+window.addEventListener('hashchange',route);route();
+})();
+</script>
+</body>
+</html>
