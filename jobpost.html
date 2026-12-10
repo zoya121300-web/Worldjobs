@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Post a Job</title>
+</head>
+<body>
+    <h1>Post a Job</h1>
+    <form id="job-form">
+        <label for="job-title">Job Title:</label>
+        <input type="text" id="job-title" name="job-title"><br><br>
+        <label for="company-name">Company Name:</label>
+        <input type="text" id="company-name" name="company-name"><br><br>
+        <label for="job-description">Job Description:</label>
+        <textarea id="job-description" name="job-description"></textarea><br><br>
+        <button type="submit">Post Job</button>
+    </form>
+
+    <script>
+        document.getElementById('job-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            // Post job functionality ko yahan implement karo
+            alert('Job Post Ho Gayi!');
+            window.location.href = 'Homepage.html';
+        });
+    </script>
+</body>
+</html>
