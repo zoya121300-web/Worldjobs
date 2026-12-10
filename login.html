@@ -1,75 +1,12 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Login - worldJobs</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <style>
-        body {
-            font-family: Arial;
-            background: #0f172a;
-            color: white;
-            text-align: center;
-            padding: 20px;
-        }
-        
-        .box {
-            background: white;
-            color: black;
-            max-width: 400px;
-            margin: 30px auto;
-            padding: 25px;
-            border-radius: 15px;
-        }
-        
-        input {
-            width: 90%;
-            padding: 12px;
-            margin: 8px 0;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-        }
-        
-        button {
-            width: 95%;
-            padding: 12px;
-            background: #2563eb;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-        
-        a {
-            color: #2563eb;
-            text-decoration: none;
-        }
-    </style>
-</head>
-<body>
-    <h2>worldJobs</h2>
-    <div class="box">
-        <h2>Login</h2>
-        <input type="text" placeholder="Username" id="username">
-        <input type="password" placeholder="Password" id="password">
-        <button onclick="login()">Login</button>
-        <p><a href="Homepage.html">← Back to Home</a></p>
-    </div>
+function login() {
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
 
-    <script>
-        function login() {
-            const username = document.getElementById('username').value;
-            const password = document.getElementById('password').value;
-
-            if (username && password) {
-                // Yeh part aapke server-side logic ke hisaab se change hoga
-                alert('Login Successful!');
-                window.location.href = 'Homepage.html';
-            } else {
-                alert('Please fill in both fields.');
-            }
-        }
-    </script>
-</body>
-</html>
+    if (username && password) {
+        // Yeh part aapke server-side logic ke hisaab se change hoga
+        window.location.href = 'Dashboard.html';
+    } else {
+        alert('Please fill in both fields.');
+    }
+}
 <p>Don't have an account? <a href="signup.html">Sign up</a></p>
